@@ -1,0 +1,5 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+faster-whisper>=1.0
+# faster-whisper 1.2.x ainda chama av.open(metadata_errors=...), parâmetro removido no av 16+
+av>=13,<16

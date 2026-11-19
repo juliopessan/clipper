@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv*/
+storage/
+*.mp4
+*.mkv
+.DS_Store
