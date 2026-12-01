@@ -65,6 +65,8 @@ def api_patch(job_id: str, clip_id: str, patch: ClipPatch) -> dict:
 
 @app.post("/api/jobs/{job_id}/clips/{clip_id}/trim")
 def api_trim(job_id: str, clip_id: str, trim: Trim) -> dict:
+    if trim.end <= trim.start:
+        raise HTTPException(400, "intervalo inválido: o fim deve ser maior que o início")
     return _decorate(_guard(pipeline.rerender, job_id, clip_id, trim.start, trim.end))
 
 
